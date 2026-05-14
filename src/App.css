@@ -1,0 +1,10 @@
+.page {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.1s ease 0.4s, transform 1.1s ease 0.4s;
+}
+
+.page--revealed {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,154 @@
+.bag-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  max-width: 100vw;
+  background: var(--color-onyx);
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  z-index: 300;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s ease 0.45s;
+}
+
+.bag-panel--open {
+  transform: translateX(0);
+  visibility: visible;
+  transition:
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s ease 0s;
+}
+
+.bag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.bag-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-white);
+}
+
+.bag-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  padding: 4px;
+}
+
+.bag-close:hover {
+  opacity: 1;
+}
+
+.bag-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bag-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 40px;
+}
+
+.bag-empty-icon {
+  color: var(--color-white);
+  opacity: 0.15;
+  margin-bottom: 8px;
+}
+
+.bag-empty-text {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-white);
+}
+
+.bag-empty-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.02em;
+}
+
+.bag-shop-link {
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 2px;
+  transition: border-color 0.2s;
+}
+
+.bag-shop-link:hover {
+  border-color: var(--color-white);
+}
+
+.bag-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bag-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.bag-checkout-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--color-white);
+  color: var(--color-onyx);
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+}
+
+.bag-checkout-btn:not(:disabled):hover {
+  background: var(--color-carbon);
+  color: var(--color-white);
+}
+
+.bag-checkout-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .bag-panel {
+    width: 100vw;
+  }
+}

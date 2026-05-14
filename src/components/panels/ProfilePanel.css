@@ -1,0 +1,62 @@
+.profile-panel {
+  position: fixed;
+  top: 68px;
+  right: var(--page-x);
+  width: 210px;
+  background: var(--color-carbon);
+  border-top: 2px solid var(--color-spice);
+  display: flex;
+  flex-direction: column;
+  z-index: 300;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s ease 0.25s;
+}
+
+.profile-panel--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s ease 0s;
+}
+
+.profile-link {
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.2s, background 0.2s;
+}
+
+.profile-link:hover {
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.profile-link--primary {
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.06em;
+}
+
+.profile-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+  margin: 4px 0;
+}
+
+@media (max-width: 480px) {
+  .profile-panel {
+    right: 20px;
+    left: 20px;
+    width: auto;
+  }
+}

@@ -1,0 +1,30 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--color-onyx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity 1s ease;
+  pointer-events: all;
+}
+
+.loader--out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-icon {
+  width: 48px;
+  height: 48px;
+  filter: brightness(0) invert(1);
+  animation: loaderSpin 6s linear infinite;
+  opacity: 0.75;
+}
+
+@keyframes loaderSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
